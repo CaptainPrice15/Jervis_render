@@ -1,0 +1,72 @@
+{
+  "profile": {
+    "name": "Gourab"
+  },
+  "preferences": {},
+  "facts": [],
+  "tasks": [
+    {
+      "title": "a jarvis desktop assistant",
+      "status": "active",
+      "source": "conversation",
+      "created_at": "2026-04-15T11:03:37",
+      "updated_at": "2026-04-15T11:03:37"
+    },
+    {
+      "title": "a calculator",
+      "status": "active",
+      "source": "brain",
+      "created_at": "2026-04-15T11:03:37",
+      "updated_at": "2026-04-15T11:03:37"
+    }
+  ],
+  "context": {
+    "active_task": "a calculator",
+    "current_focus": "a calculator",
+    "last_topic": "identity",
+    "last_intent": "identity_lookup",
+    "last_entities": []
+  },
+  "sessions": [
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "i'm Gourab",
+      "assistant": "Nice to meet you, Gourab. I'll remember that."
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "i am working on a jarvis desktop assistant",
+      "assistant": "Understood. I'll keep in mind that you're working on a jarvis desktop assistant."
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "write a python code for a calculator",
+      "assistant": "Here's a simple Python calculator:\n\n```python\ndef calculator():\n    a = float(input('Enter first number: '))\n    op = input('Enter operator (+, -, *, /): ').strip()\n    b = float(input('Enter second number: '))\n\n    if op == '+':\n        print(a + b)\n    elif op == '-':\n        print(a - b)\n    elif op == '*':\n        print(a * b)\n    elif op == '/':\n        print(a / b if b != 0 else 'Cannot divide by zero')\n    else:\n        print('Invalid operator')\n\ncalculator()\n```"
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "do it",
+      "assistant": "I can continue with the code for a calculator. Tell me whether you want the full code here or saved into a file."
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "run the code and refractor",
+      "assistant": "I can help refactor the code related to a calculator. Tell me the file path or paste the code, for example: 'refactor file app.py' or 'improve this python code: ...'."
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "do it",
+      "assistant": "I can continue the refactor for a calculator, but I need the code or a file path. Say something like 'refactor file app.py'."
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "what am i working on",
+      "assistant": "Your current focus is a calculator."
+    },
+    {
+      "timestamp": "2026-04-15T11:03:37",
+      "user": "who am i?",
+      "assistant": "Here's what I remember about you:\n- name: Gourab\n- active: a jarvis desktop assistant\n- active: a calculator\n- current focus: a calculator"
+    }
+  ]
+}

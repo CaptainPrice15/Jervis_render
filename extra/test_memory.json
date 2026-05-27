@@ -1,0 +1,54 @@
+{
+  "profile": {},
+  "preferences": {},
+  "facts": [],
+  "tasks": [
+    {
+      "title": "Write",
+      "status": "active",
+      "source": "brain",
+      "created_at": "2026-05-15T22:29:25",
+      "updated_at": "2026-05-15T22:29:25"
+    }
+  ],
+  "learned_abilities": [
+    {
+      "description": "understand python programming",
+      "topic": "Python programming",
+      "summary": "What I learned:\n- Basics In this section, we\u2019ll cover the basics of Python programming, including installation, writing first program, understanding comments and working with variables, keywords and operators.\n- Python is a popular programming language.\n- Python is one of the most popular programming languages.\n- Python from Learning Perspective If you are new to programming and prefer simplicity, Python is probably the right choice for you.\n- Python as a Career Choice Python is a widely used programming language for creating real-world applications.\n- I can apply this as a reusable workflow for: understand python programming.",
+      "sources": [],
+      "practice_prompt": "",
+      "source": "internet",
+      "created_at": "2026-05-15T22:29:22",
+      "validation_result": ""
+    },
+    {
+      "description": "understand python",
+      "topic": "Python",
+      "summary": "What I learned:\n- Well organized and easy to understand Web building tutorials with lots of examples of how to use HTML, CSS, JavaScript, SQL, Python , PHP, Bootstrap, Java, XML and more.\n- Python Tutorial Menu Search field \u00d7 See More Sign In \u2605 +1 Get Certified Upgrade Teachers Spaces Bootcamps Get Certified Upgrade Teachers Spaces Bootcamps \u00d7 Exercises Practice and test your skills with different exercises.\n- It helps to have a Python interpreter handy for hands-on experience, but all examples are self-contained, so the tutorial can be read off-line as well.\n- For a description of standard objects and modules, see The Python Standard Library.\n- The Python Language Reference gives a more formal definition of the language.\n- I can apply this as a reusable workflow for: understand python.",
+      "sources": [],
+      "practice_prompt": "",
+      "source": "internet",
+      "created_at": "2026-05-15T22:29:25",
+      "validation_result": ""
+    }
+  ],
+  "context": {
+    "last_topic": "general",
+    "last_intent": "general",
+    "last_entities": [
+      "Tell"
+    ],
+    "last_user_text": "Tell me more about that",
+    "last_resolved_user_text": "Tell me more about What",
+    "last_action_hint": "general_response",
+    "current_focus": "Tell",
+    "active_task": "Write"
+  },
+  "sessions": [],
+  "recent_learning_attempts": [],
+  "graph": {
+    "nodes": {},
+    "edges": []
+  }
+}

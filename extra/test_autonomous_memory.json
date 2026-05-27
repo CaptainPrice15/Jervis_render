@@ -1,0 +1,143 @@
+{
+  "profile": {},
+  "preferences": {},
+  "facts": [
+    {
+      "text": "System guardian started monitoring for threats",
+      "source": "guardian",
+      "tags": [],
+      "created_at": "2026-05-12T18:51:32"
+    },
+    {
+      "text": "I learned a new ability: understand hyper-dimensional vector reservoir",
+      "source": "autonomous_learning",
+      "tags": [],
+      "created_at": "2026-05-12T18:51:35"
+    }
+  ],
+  "tasks": [],
+  "learned_abilities": [
+    {
+      "description": "understand hyper-dimensional vector reservoir",
+      "topic": "Hyper-Dimensional Vector Reservoir",
+      "summary": "What I learned:\n- [1] In HDC, information is thereby represented as a hyperdimensional (long) vector , which is called a hypervector.\n- A hyperdimensional vector (hypervector) could include thousands of numbers that represent a point in a space ...\n- [ 1 ] In HDC, information is thereby represented as a hyperdimensional (long) vector , which is called a hypervector.\n- A hyperdimensional vector (hypervector) could include thousands of numbers that represent a point in a space of thousands of dimensions, [ 2 ] as vector symbolic architectures is an older name for the same provided approach.\n- The random high dimensional activation vector of the reservoir is then fed to the readout, a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- I can apply this as a reusable workflow for: understand hyper-dimensional vector reservoir.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hyperdimensional_computing",
+          "title": "Hyperdimensional computing - Wikipedia"
+        },
+        {
+          "url": "https://github.com/reservoirpy/reservoirpy/blob/master/tutorials/README.md",
+          "title": "reservoirpy/tutorials/README.md at master - GitHub"
+        },
+        {
+          "url": "https://reservoirpy.readthedocs.io/en/latest/user_guide/quickstart.html",
+          "title": "A quick start to ReservoirPy \u2014 ReservoirPy 0.4.1 documentation"
+        },
+        {
+          "url": "https://michielstock.github.io/posts/2022/2022-10-04-HDVtutorial/",
+          "title": "Hyperdimensional computing - Maximum Entropy - GitHub Pages"
+        },
+        {
+          "url": "https://www.tu-chemnitz.de/etit/proaut/workshops_tutorials/vsa_ecai20/index.html",
+          "title": "VSA Tutorial - Technische Universit\u00e4t Chemnitz"
+        }
+      ],
+      "practice_prompt": "Give me a small example request and I will apply the skill: understand hyper-dimensional vector reservoir.",
+      "source": "internet",
+      "created_at": "2026-05-12T18:51:35",
+      "validation_result": ""
+    },
+    {
+      "description": "understand a 'hyper-dimensional vector reservoir",
+      "topic": "a 'Hyper-Dimensional Vector Reservoir",
+      "summary": "What I learned:\n- The random high dimensional activation vector of the reservoir is then fed to the readout, a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- The random high dimensional activation vector of the reservoir is then fed to the readout , a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- In cases of a high number of levels, the tool could take a while to generate all the hyperdimensional vectors initially, but it does not affect its speed in the generation of the classification model.\n- A hands-on tutorial on hyperdimensional computing \u2014 encoding, bundling, binding, and classification with high- dimensional vectors .\n- We change the value of two hyperparameters: ` lr ` : the leaking rate , which controls the time constant of the neurons; ` sr ` : the spectral radius of the recurrent connections in the reservoir.\n- I can apply this as a reusable workflow for: understand a 'hyper-dimensional vector reservoir.",
+      "sources": [],
+      "practice_prompt": "",
+      "source": "internet",
+      "created_at": "2026-05-12T18:51:35",
+      "validation_result": ""
+    },
+    {
+      "description": "understand a 'hyper-dimensional vector reservoir",
+      "topic": "a 'Hyper-Dimensional Vector Reservoir",
+      "summary": "What I learned:\n- The random high dimensional activation vector of the reservoir is then fed to the readout, a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- The random high dimensional activation vector of the reservoir is then fed to the readout , a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- In cases of a high number of levels, the tool could take a while to generate all the hyperdimensional vectors initially, but it does not affect its speed in the generation of the classification model.\n- A hands-on tutorial on hyperdimensional computing \u2014 encoding, bundling, binding, and classification with high- dimensional vectors .\n- We change the value of two hyperparameters: ` lr ` : the leaking rate , which controls the time constant of the neurons; ` sr ` : the spectral radius of the recurrent connections in the reservoir.\n- I can apply this as a reusable workflow for: understand a 'hyper-dimensional vector reservoir.",
+      "sources": [],
+      "practice_prompt": "",
+      "source": "internet",
+      "created_at": "2026-05-12T18:51:35",
+      "validation_result": ""
+    }
+  ],
+  "context": {
+    "last_topic": "learning",
+    "last_intent": "learning_request",
+    "last_entities": [
+      "What",
+      "Hyper",
+      "Dimensional",
+      "Vector",
+      "Reservoir"
+    ],
+    "last_user_text": "What is a 'Hyper-Dimensional Vector Reservoir'?",
+    "last_resolved_user_text": "What is a 'Hyper-Dimensional Vector Reservoir'?",
+    "last_action_hint": "general_response",
+    "current_focus": "Hyper-Dimensional Vector Reservoir"
+  },
+  "sessions": [
+    {
+      "role": "user",
+      "content": "What is a 'Hyper-Dimensional Vector Reservoir'?",
+      "role_assistant": "assistant",
+      "content_assistant": "I learned new skill 'understand a 'hyper-dimensional vector reservoir' - test it.\n\nWhat I learned:\n- The random high dimensional activation vector of the reservoir is then fed to the readout, a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- The random high dimensional activation vector of the reservoir is then fed to the readout , a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- In cases of a high number of levels, the tool could take a while to generate all the hyperdimensional vectors initially, but it does not affect its speed in the generation of the classification model.\n- A hands-on tutorial on hyperdimensional computing \u2014 encoding, bundling, binding, and classification with high- dimensional vectors .\n- We change the value of two hyperparameters: ` lr ` : the leaking rate , which controls the time constant of the neurons; ` sr ` : the spectral radius of the recurrent connections in the reservoir.\n- I can apply this as a reusable workflow for: understand a 'hyper-dimensional vector reservoir.\n\nSources:\n- A quick start to ReservoirPy \u2014 ReservoirPy 0.4.1 documentation: https://reservoirpy.readthedocs.io/en/latest/user_guide/quickstart.html\n- reservoirpy/tutorials/README.md at master - GitHub: https://github.com/reservoirpy/reservoirpy/blob/master/tutorials/README.md\n- Hands-on reservoir computing: a tutorial for practical implementation: https://iopscience.iop.org/article/10.1088/2634-4386/ac7db7\n\nSuggestions:\n- I'm learning about 'Hyper-Dimensional Vector Reservoir' in the background. Want a summary soon?\n- Practice learned ability: understand hyper-dimensional vector reservoir",
+      "timestamp": "2026-05-12T18:51:35"
+    },
+    {
+      "role": "user",
+      "content": "What is a 'Hyper-Dimensional Vector Reservoir'?",
+      "role_assistant": "assistant",
+      "content_assistant": "I learned new skill 'understand a 'hyper-dimensional vector reservoir' - test it.\n\nWhat I learned:\n- The random high dimensional activation vector of the reservoir is then fed to the readout, a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- The random high dimensional activation vector of the reservoir is then fed to the readout , a single layer of neurons in charge with decoding the reservoir activations in order to perform a task.\n- In cases of a high number of levels, the tool could take a while to generate all the hyperdimensional vectors initially, but it does not affect its speed in the generation of the classification model.\n- A hands-on tutorial on hyperdimensional computing \u2014 encoding, bundling, binding, and classification with high- dimensional vectors .\n- We change the value of two hyperparameters: ` lr ` : the leaking rate , which controls the time constant of the neurons; ` sr ` : the spectral radius of the recurrent connections in the reservoir.\n- I can apply this as a reusable workflow for: understand a 'hyper-dimensional vector reservoir.\n\nSources:\n- A quick start to ReservoirPy \u2014 ReservoirPy 0.4.1 documentation: https://reservoirpy.readthedocs.io/en/latest/user_guide/quickstart.html\n- reservoirpy/tutorials/README.md at master - GitHub: https://github.com/reservoirpy/reservoirpy/blob/master/tutorials/README.md\n- Hands-on reservoir computing: a tutorial for practical implementation: https://iopscience.iop.org/article/10.1088/2634-4386/ac7db7\n\nSuggestions:\n- Practice learned ability: understand hyper-dimensional vector reservoir",
+      "timestamp": "2026-05-12T18:51:35"
+    }
+  ],
+  "recent_learning_attempts": [
+    {
+      "topic": "Hyper-Dimensional Vector Reservoir",
+      "success": true,
+      "error": "Started background learning",
+      "timestamp": "2026-05-12T18:51:32"
+    },
+    {
+      "topic": "Hyper-Dimensional Vector Reservoir",
+      "success": true,
+      "error": "Successfully learned ability",
+      "timestamp": "2026-05-12T18:51:35"
+    }
+  ],
+  "graph": {
+    "nodes": {
+      "i": {
+        "id": "i",
+        "label": "i",
+        "properties": {},
+        "created_at": "2026-05-12T18:51:35"
+      },
+      "a new ability: understand hyper-dimensional vector reservoir": {
+        "id": "a new ability: understand hyper-dimensional vector reservoir",
+        "label": "a new ability: understand hyper-dimensional vector reservoir",
+        "properties": {},
+        "created_at": "2026-05-12T18:51:35"
+      }
+    },
+    "edges": [
+      {
+        "source": "i",
+        "target": "a new ability: understand hyper-dimensional vector reservoir",
+        "relation": "knows",
+        "weight": 1.05,
+        "created_at": "2026-05-12T18:51:35",
+        "last_accessed": "2026-05-12T18:51:35"
+      }
+    ]
+  }
+}

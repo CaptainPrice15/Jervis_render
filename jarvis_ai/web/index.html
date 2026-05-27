@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jervis // Control Center</title>
+    <script>
+        // Prevent layout theme flashing on reload
+        (function() {
+            const theme = localStorage.getItem("theme") || "dark";
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #060813;
+            --panel-bg: rgba(13, 16, 27, 0.65);
+            --border-color: rgba(0, 242, 255, 0.12);
+            --border-glow: rgba(0, 242, 255, 0.03);
+            --accent-cyan: #00f2ff;
+            --accent-purple: #bd00ff;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --text-main: #e2e8f0;
+            --text-dim: #7f8c9d;
+            --font-family: 'Outfit', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --card-shadow: rgba(0, 0, 0, 0.5);
+            --header-bg: rgba(10, 11, 20, 0.75);
+            --input-bg: rgba(0, 0, 0, 0.3);
+            --bubble-user-bg: rgba(189, 0, 255, 0.12);
+            --bubble-user-border: rgba(189, 0, 255, 0.25);
+            --bubble-jervis-bg: rgba(0, 242, 255, 0.08);
+            --bubble-jervis-border: rgba(0, 242, 255, 0.18);
+            --grid-color: rgba(255, 255, 255, 0.015);
+            --telemetry-card-bg: rgba(255, 255, 255, 0.015);
+            --telemetry-card-border: rgba(255, 255, 255, 0.04);
+            --card-header-bg: rgba(255, 255, 255, 0.01);
+            --card-header-border: rgba(255, 255, 255, 0.03);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f3f4f6;
+            --panel-bg: rgba(255, 255, 255, 0.7);
+            --border-color: rgba(0, 180, 216, 0.2);
+            --border-glow: rgba(0, 180, 216, 0.04);
+            --accent-cyan: #0077b6;
+            --accent-purple: #7209b7;
+            --accent-green: #2a9d8f;
+            --accent-red: #e63946;
+            --text-main: #1f2937;
+            --text-dim: #6b7280;
+            --card-shadow: rgba(0, 119, 182, 0.06);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --input-bg: rgba(255, 255, 255, 0.85);
+            --bubble-user-bg: rgba(114, 9, 183, 0.1);
+            --bubble-user-border: rgba(114, 9, 183, 0.2);
+            --bubble-jervis-bg: rgba(0, 119, 182, 0.08);
+            --bubble-jervis-border: rgba(0, 119, 182, 0.2);
+            --grid-color: rgba(0, 0, 0, 0.02);
+            --telemetry-card-bg: rgba(0, 0, 0, 0.02);
+            --telemetry-card-border: rgba(0, 0, 0, 0.05);
+            --card-header-bg: rgba(0, 0, 0, 0.015);
+            --card-header-border: rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px;
+            color: var(--text-main);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+        }
+
+        /* --- AMBIENT GLOW BLOBS --- */
+        .ambient-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            z-index: 0;
+            pointer-events: none;
+            transition: background-color 0.5s ease, opacity 0.5s ease;
+        }
+
+        .blob-1 {
+            background-color: var(--accent-purple);
+            top: -10%;
+            left: 5%;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .blob-2 {
+            background-color: var(--accent-cyan);
+            bottom: -10%;
+            right: 5%;
+            animation: float 30s infinite ease-in-out reverse;
+        }
+
+        .blob-3 {
+            background-color: var(--accent-green);
+            top: 40%;
+            left: 45%;
+            width: 350px;
+            height: 350px;
+            animation: float 22s infinite ease-in-out 4s;
+            opacity: 0.06;
+        }
+
+        [data-theme="light"] .ambient-glow {
+            opacity: 0.08;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.95); }
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        [data-theme="light"] ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 255, 0.2);
+            border-radius: 4px;
+        }
+        [data-theme="light"] ::-webkit-scrollbar-thumb {
+            background: rgba(0, 119, 182, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 100;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            transition: background-color 0.5s ease, border-color 0.3s ease;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            text-shadow: 0 0 25px rgba(0, 242, 255, 0.2);
+            transition: text-shadow 0.3s ease;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent-red);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-red);
+            opacity: 0.4;
+            animation: pulse-ring 1.5s infinite;
+        }
+
+        .status-dot.connected {
+            background-color: var(--accent-green);
+            box-shadow: 0 0 12px var(--accent-green);
+        }
+
+        .status-dot.connected::after {
+            border-color: var(--accent-green);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        .conn-text {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- HEADER RIGHT SECTION --- */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-details {
+            font-size: 12px;
+            color: var(--text-dim);
+            transition: color 0.3s ease;
+        }
+
+        .workspace-name {
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="light"] .theme-toggle-btn {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-cyan);
+            transform: scale(1.08) rotate(15deg);
+            box-shadow: 0 0 12px var(--border-glow);
+        }
+
+        .theme-toggle-btn svg {
+            position: absolute;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+        }
+
+        .sun-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .moon-icon {
+            opacity: 0;
+            transform: scale(0) rotate(-90deg);
+        }
+
+        [data-theme="light"] .sun-icon {
+            opacity: 0;
+            transform: scale(0) rotate(90deg);
+        }
+
+        [data-theme="light"] .moon-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- GRID LAYOUT --- */
+        main {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            grid-template-rows: 1.2fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            flex-grow: 1;
+            height: calc(100vh - 70px);
+            max-height: calc(100vh - 70px);
+            min-height: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grid-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px var(--card-shadow), inset 0 0 20px var(--border-glow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            transition: border-color 0.3s ease, background-color 0.5s ease, box-shadow 0.3s ease;
+        }
+
+        .grid-card:hover {
+            border-color: rgba(0, 242, 255, 0.25);
+        }
+
+        [data-theme="light"] .grid-card:hover {
+            border-color: rgba(0, 119, 182, 0.4);
+        }
+
+        .chat-console-card {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
+
+        .memory-graph-card {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .wellness-telemetry-card {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--card-header-bg);
+            border-bottom: 1px solid var(--card-header-border);
+            transition: background-color 0.5s ease, border-color 0.3s ease;
+        }
+
+        .card-header h2 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .card-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            position: relative;
+            min-height: 0;
+        }
+
+        /* --- GRAPH WORKSPACE --- */
+        #graph-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: rgba(5, 5, 10, 0.4);
+            transition: background-color 0.5s ease;
+        }
+
+        [data-theme="light"] #graph-container {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .graph-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        /* --- EVENT TERMINAL --- */
+        .event-list {
+            padding: 15px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.015);
+            border-left: 3px solid var(--text-dim);
+            border-radius: 4px;
+            animation: slideIn 0.3s cubic-bezier(0.1, 1, 0.1, 1);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        [data-theme="light"] .event-item {
+            background: rgba(0, 0, 0, 0.015);
+        }
+
+        .event-item.user-input {
+            border-left-color: var(--accent-purple);
+            background: rgba(189, 0, 255, 0.02);
+        }
+
+        .event-item.assistant-response {
+            border-left-color: var(--accent-cyan);
+            background: rgba(0, 242, 255, 0.02);
+        }
+
+        .event-item.wellness-alert {
+            border-left-color: var(--accent-red);
+            background: rgba(255, 51, 102, 0.03);
+            animation: pulseAlert 2s infinite;
+        }
+
+        .event-item.threat-detected {
+            border-left-color: var(--accent-red);
+            background: rgba(255, 51, 102, 0.06);
+            border-width: 5px;
+        }
+
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-dim);
+            font-size: 10px;
+            margin-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        /* --- WELLNESS TELEMETRY --- */
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .telemetry-card {
+            background: var(--telemetry-card-bg);
+            border: 1px solid var(--telemetry-card-border);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .telemetry-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 4px 15px rgba(0, 242, 255, 0.05);
+        }
+
+        .telemetry-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            transition: color 0.3s ease;
+        }
+
+        .telemetry-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            transition: color 0.3s ease;
+        }
+
+        .telemetry-ring {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .telemetry-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .telemetry-ring circle {
+            fill: none;
+            stroke-width: 6;
+        }
+
+        .telemetry-ring .bg {
+            stroke: rgba(255, 255, 255, 0.05);
+            transition: stroke 0.3s ease;
+        }
+
+        [data-theme="light"] .telemetry-ring .bg {
+            stroke: rgba(0, 0, 0, 0.05);
+        }
+
+        .telemetry-ring .fg {
+            stroke: var(--accent-cyan);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;
+        }
+
+        /* --- ACTION APPROVAL SANDBOX --- */
+        .sandbox-list {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sandbox-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        [data-theme="light"] .sandbox-item {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .action-details {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            white-space: pre-wrap;
+            color: var(--text-main);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        [data-theme="light"] .action-details {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .sandbox-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sandbox {
+            flex-grow: 1;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-sandbox.approve {
+            background: var(--accent-green);
+            color: #05060b;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
+        .btn-sandbox.reject {
+            background: var(--accent-red);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.2);
+        }
+
+        .btn-sandbox:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- CHAT CONSOLE --- */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-body {
+            flex-grow: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            animation: bubbleIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
+            transform-origin: bottom right;
+            transition: background-color 0.5s ease, border-color 0.3s ease;
+        }
+
+        .bubble.user {
+            background: var(--bubble-user-bg);
+            border: 1px solid var(--bubble-user-border);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .bubble.jervis {
+            background: var(--bubble-jervis-bg);
+            border: 1px solid var(--bubble-jervis-border);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            transform-origin: bottom left;
+        }
+
+        .chat-footer {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            gap: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        [data-theme="light"] .chat-footer {
+            border-top-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: var(--text-main);
+            font-family: var(--font-family);
+            font-size: 13px;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--border-glow);
+        }
+
+        .chat-send-btn {
+            background: var(--accent-cyan);
+            color: #05060b;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .chat-send-btn:hover {
+            box-shadow: 0 0 15px var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .chat-send-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-mini {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-mini:hover {
+            border-color: var(--accent-cyan);
+            background: var(--accent-cyan);
+            color: #05060b;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bubbleIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { box-shadow: inset 0 0 5px rgba(255, 51, 102, 0.2); }
+            50% { box-shadow: inset 0 0 15px rgba(255, 51, 102, 0.4); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient background glowing blobs -->
+    <div class="ambient-glow blob-1"></div>
+    <div class="ambient-glow blob-2"></div>
+    <div class="ambient-glow blob-3"></div>
+
+    <header>
+        <div class="logo-section">
+            <div id="conn-indicator" class="status-dot"></div>
+            <h1>Jervis // Control Center</h1>
+            <span id="conn-status-text" class="conn-text">Disconnected</span>
+        </div>
+        <div class="header-right">
+            <div class="header-details">
+                Active Workspace: <span class="workspace-name">Jervis-Agent</span>
+            </div>
+            <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle theme" onclick="toggleTheme()">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- CARD 1: CORE CHAT CONSOLE -->
+        <div class="grid-card chat-console-card">
+            <div class="card-header">
+                <h2>💬 CHAT CONSOLE</h2>
+            </div>
+            <div class="card-body chat-container">
+                <div class="chat-body" id="chatBody">
+                    <div class="bubble jervis">Hello Boss. I am online and initialized. Let me know what we are automating today.</div>
+                </div>
+                <div class="chat-footer">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Type command (e.g. learn new skill)..." onkeydown="handleChatKey(event)">
+                    <button class="chat-send-btn" onclick="sendChatMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2: MEMORY GRAPH -->
+        <div class="grid-card memory-graph-card">
+            <div class="card-header">
+                <h2>🧬 COGNITIVE MEMORY WORKSPACE</h2>
+                <span id="vector-status" style="font-size: 10px; font-family: var(--font-mono); color: var(--text-dim)">Vector Database: Loading</span>
+            </div>
+            <div class="card-body">
+                <div id="graph-container">
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+                <div class="graph-controls">
+                    <button class="btn-mini" onclick="resetGraphPhysics()">Reset Layout</button>
+                    <button class="btn-mini" onclick="refreshMemoryData()">Refresh Data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 3: WELLNESS TELEMETRY -->
+        <div class="grid-card wellness-telemetry-card">
+            <div class="card-header">
+                <h2>📈 LIFE & WELLNESS TELEMETRY</h2>
+            </div>
+            <div class="card-body">
+                <div class="telemetry-grid">
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Stress Level</span>
+                        <div class="telemetry-ring">
+                            <svg>
+                                <circle class="bg" cx="40" cy="40" r="34"></circle>
+                                <circle id="stressRing" class="fg" cx="40" cy="40" r="34" style="stroke: var(--accent-red); stroke-dasharray: 213; stroke-dashoffset: 213;"></circle>
+                            </svg>
+                        </div>
+                        <div id="stressVal" class="telemetry-val" style="color: var(--accent-red);">0</div>
+                    </div>
+                    
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Cognitive Load</span>
+                        <div class="telemetry-ring">
+                            <svg>
+                                <circle class="bg" cx="40" cy="40" r="34"></circle>
+                                <circle id="cogRing" class="fg" cx="40" cy="40" r="34" style="stroke: var(--accent-cyan); stroke-dasharray: 213; stroke-dashoffset: 213;"></circle>
+                            </svg>
+                        </div>
+                        <div id="cogVal" class="telemetry-val">Low</div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Focus Session</span>
+                        <div id="focusVal" class="telemetry-val">0m</div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Relationship Affinity</span>
+                        <div id="affinityVal" class="telemetry-val" style="color: var(--accent-green);">0.0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FLOATING PENDING APPROVAL SANDBOX -->
+    <div id="approvalSandbox" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 1000; width: 350px;">
+        <div class="grid-card" style="border-color: var(--accent-red); box-shadow: 0 0 20px rgba(255, 51, 102, 0.2);">
+            <div class="card-header" style="background: rgba(255, 51, 102, 0.05); border-bottom-color: rgba(255, 51, 102, 0.2);">
+                <h2 style="color: var(--accent-red);">🛡️ GUARDIAN ACTION REQUIRED</h2>
+            </div>
+            <div class="card-body sandbox-list" id="sandboxContent">
+                <!-- Sandbox Items Injected -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- THEME TOGGLE FUNCTION ---
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+            const newTheme = currentTheme === "light" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+        }
+
+        // --- SSE CONNECTION ---
+        let sse = null;
+        function connectSSE() {
+            const ind = document.getElementById("conn-indicator");
+            const text = document.getElementById("conn-status-text");
+            
+            ind.className = "status-dot";
+            text.innerText = "Connecting...";
+
+            sse = new EventSource("/api/events");
+            
+            sse.onopen = () => {
+                ind.className = "status-dot connected";
+                text.innerText = "CONNECTED";
+            };
+
+            sse.onerror = () => {
+                ind.className = "status-dot";
+                text.innerText = "DISCONNECTED";
+                setTimeout(connectSSE, 5000); // Auto reconnect
+            };
+
+            sse.onmessage = (e) => {
+                try {
+                    const event = JSON.parse(e.data);
+                    handleIncomingEvent(event);
+                } catch(err) {
+                    console.error("Failed to parse event data", err);
+                }
+            };
+        }
+
+        // --- MANAGE INCOMING EVENT BUS STREAM ---
+        function handleIncomingEvent(event) {
+            // Trigger updates based on topics
+            if (event.topic === "assistant.response") {
+                appendChatMessage("jervis", event.data.chunk || event.data.text);
+            } else if (event.topic === "user.input") {
+                appendChatMessage("user", event.data.text);
+            } else if (event.topic === "life.state_changed") {
+                updateTelemetry(event.data.state);
+            } else if (event.topic === "wellness.break_due" || event.topic.startsWith("wellness.")) {
+                updateWellnessAlert(event);
+            } else if (event.topic === "action.submit") {
+                showActionApproval(event.data.action);
+            }
+        }
+
+        // --- CHAT CONSOLE HANDLING & HISTORY ---
+        const chatBody = document.getElementById("chatBody");
+        
+        let commandHistory = [];
+        try {
+            commandHistory = JSON.parse(localStorage.getItem("jervis_chat_history")) || [];
+        } catch (e) {
+            commandHistory = [];
+        }
+        let historyIndex = commandHistory.length;
+        let historyDraft = "";
+
+        function appendChatMessage(sender, text) {
+            if (!text) return;
+            // Prevent double-appending identical consecutive user messages from local send + SSE echo
+            if (sender === "user" && chatBody.lastElementChild && 
+                chatBody.lastElementChild.classList.contains("user") && 
+                chatBody.lastElementChild.innerText === text) {
+                return;
+            }
+            const bubble = document.createElement("div");
+            bubble.className = `bubble ${sender}`;
+            bubble.innerText = text;
+            chatBody.appendChild(bubble);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById("chatInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = "";
+            appendChatMessage("user", text);
+
+            // Add to command history if unique from the last one
+            if (commandHistory.length === 0 || commandHistory[commandHistory.length - 1] !== text) {
+                commandHistory.push(text);
+                if (commandHistory.length > 100) {
+                    commandHistory.shift();
+                }
+                localStorage.setItem("jervis_chat_history", JSON.stringify(commandHistory));
+            }
+            historyIndex = commandHistory.length;
+            historyDraft = "";
+
+            try {
+                await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text })
+                });
+            } catch(e) {
+                appendChatMessage("jervis", "Connection failed. Please ensure Jervis is running.");
+            }
+        }
+
+        function handleChatKey(e) {
+            const input = document.getElementById("chatInput");
+            if (e.key === "Enter") {
+                sendChatMessage();
+            } else if (e.key === "ArrowUp") {
+                if (commandHistory.length > 0) {
+                    // Save draft of what's currently being typed before moving up the history
+                    if (historyIndex === commandHistory.length) {
+                        historyDraft = input.value;
+                    }
+                    if (historyIndex > 0) {
+                        historyIndex--;
+                        input.value = commandHistory[historyIndex];
+                        // Put cursor at the end of the text
+                        setTimeout(() => {
+                            input.selectionStart = input.selectionEnd = input.value.length;
+                        }, 0);
+                    }
+                }
+                e.preventDefault();
+            } else if (e.key === "ArrowDown") {
+                if (commandHistory.length > 0) {
+                    if (historyIndex < commandHistory.length - 1) {
+                        historyIndex++;
+                        input.value = commandHistory[historyIndex];
+                        setTimeout(() => {
+                            input.selectionStart = input.selectionEnd = input.value.length;
+                        }, 0);
+                    } else if (historyIndex === commandHistory.length - 1) {
+                        historyIndex++;
+                        input.value = historyDraft;
+                    }
+                }
+                e.preventDefault();
+            }
+        }
+
+        // --- ACTION APPROVAL SANDBOX CONTROLS ---
+        const approvalSandbox = document.getElementById("approvalSandbox");
+        const sandboxContent = document.getElementById("sandboxContent");
+        let activeActionId = null;
+
+        function showActionApproval(action) {
+            if (!action) return;
+            activeActionId = action.id;
+            approvalSandbox.style.display = "block";
+            
+            sandboxContent.innerHTML = `
+                <div class="sandbox-item">
+                    <span class="telemetry-label">Task Request #${action.id}</span>
+                    <div class="action-details">Action: ${action.type || 'System Command'}\nDetails: ${JSON.stringify(action.params || action)}</div>
+                    <div class="sandbox-buttons">
+                        <button class="btn-sandbox approve" onclick="approveAction(true)">APPROVE // RUN</button>
+                        <button class="btn-sandbox reject" onclick="approveAction(false)">DENY // BLOCK</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function approveAction(approved) {
+            approvalSandbox.style.display = "none";
+            const url = approved ? "/api/action/approve" : "/api/action/reject";
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action_id: activeActionId })
+                });
+            } catch(e) {
+                console.error("Action approval routing error", e);
+            }
+        }
+
+        // --- LIFE & WELLNESS TELEMETRY UPDATING ---
+        function updateTelemetry(state) {
+            if (!state) return;
+            
+            // 1. Cognitive Load Ring
+            const cogVal = document.getElementById("cogVal");
+            const cogRing = document.getElementById("cogRing");
+            const loadStr = state.cognitive_load || "low";
+            cogVal.innerText = loadStr.charAt(0).toUpperCase() + loadStr.slice(1);
+            
+            let cogPercent = 0.2;
+            if (loadStr === "medium") cogPercent = 0.5;
+            else if (loadStr === "high") cogPercent = 0.85;
+            
+            const cogOffset = 213 - (213 * cogPercent);
+            cogRing.style.strokeDashoffset = cogOffset;
+
+            // 2. Focus Session Timer
+            const focusVal = document.getElementById("focusVal");
+            focusVal.innerText = `${state.focus_duration_minutes || 0}m`;
+
+            // 3. Affinity Level
+            const affinityVal = document.getElementById("affinityVal");
+            const rawScore = state.affinity_score || 0;
+            affinityVal.innerText = rawScore.toFixed(1);
+        }
+
+        function updateWellnessAlert(event) {
+            // Modify stress indicators
+            const stressVal = document.getElementById("stressVal");
+            const stressRing = document.getElementById("stressRing");
+            
+            let count = parseInt(stressVal.innerText) + 1;
+            stressVal.innerText = count;
+            
+            const stressOffset = Math.max(0, 213 - (213 * (count * 0.1)));
+            stressRing.style.strokeDashoffset = stressOffset;
+        }
+
+        // --- COGNITIVE MEMORY WORKSPACE CANVAS ---
+        const canvas = document.getElementById("graphCanvas");
+        const ctx = canvas.getContext("2d");
+        
+        let nodes = [];
+        let edges = [];
+        let factList = [];
+        let draggingNode = null;
+        let hoverNode = null;
+
+        function resizeCanvas() {
+            const box = canvas.parentElement;
+            canvas.width = box.clientWidth;
+            canvas.height = box.clientHeight;
+        }
+
+        window.addEventListener("resize", () => {
+            resizeCanvas();
+        });
+
+        // Simple physics engine variables
+        const repulsion = 400;
+        const gravity = 0.05;
+        const springLength = 80;
+        const springForce = 0.03;
+
+        async function fetchMemoryData() {
+            try {
+                const r = await fetch("/api/memory");
+                const d = await r.json();
+                
+                document.getElementById("vector-status").innerText = `Vector Database: ${d.vector_memory_status}`;
+                
+                // Keep coordinates of existing nodes if they match
+                const existingMap = new Map(nodes.map(n => [n.id, n]));
+                
+                nodes = d.nodes.map(n => {
+                    const ext = existingMap.get(n.id);
+                    return {
+                        id: n.id,
+                        label: n.label,
+                        properties: n.properties || {},
+                        x: ext ? ext.x : Math.random() * canvas.width,
+                        y: ext ? ext.y : Math.random() * canvas.height,
+                        vx: 0,
+                        vy: 0,
+                        r: 12
+                    };
+                });
+                
+                edges = d.edges;
+            } catch(e) {
+                console.error("Failed to load memory nodes map", e);
+            }
+        }
+
+        function resetGraphPhysics() {
+            nodes.forEach(n => {
+                n.x = Math.random() * canvas.width;
+                n.y = Math.random() * canvas.height;
+                n.vx = 0;
+                n.vy = 0;
+            });
+        }
+
+        function refreshMemoryData() {
+            fetchMemoryData();
+        }
+
+        // Physic loop
+        function updateGraphPhysics() {
+            if (nodes.length === 0) return;
+            
+            // Attraction / Repulsion math
+            for (let i = 0; i < nodes.length; i++) {
+                const n1 = nodes[i];
+                if (n1 === draggingNode) continue;
+                
+                // Repel from other nodes
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const n2 = nodes[j];
+                    const dx = n2.x - n1.x;
+                    const dy = n2.y - n1.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+                    
+                    if (dist < 200) {
+                        const force = repulsion / (dist * dist);
+                        const fx = (dx / dist) * force;
+                        const fy = (dy / dist) * force;
+                        
+                        n1.vx -= fx;
+                        n1.vy -= fy;
+                        n2.vx += fx;
+                        n2.vy += fy;
+                    }
+                }
+                
+                // Attract to center (gravity)
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                n1.vx += (cx - n1.x) * gravity;
+                n1.vy += (cy - n1.y) * gravity;
+            }
+            
+            // Attract connected nodes
+            edges.forEach(e => {
+                const n1 = nodes.find(n => n.id === e.source);
+                const n2 = nodes.find(n => n.id === e.target);
+                if (n1 && n2) {
+                    const dx = n2.x - n1.x;
+                    const dy = n2.y - n1.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+                    const diff = dist - springLength;
+                    const force = diff * springForce;
+                    const fx = (dx / dist) * force;
+                    const fy = (dy / dist) * force;
+                    
+                    if (n1 !== draggingNode) { n1.vx += fx; n1.vy += fy; }
+                    if (n2 !== draggingNode) { n2.vx -= fx; n2.vy -= fy; }
+                }
+            });
+            
+            // Apply velocities & friction
+            nodes.forEach(n => {
+                if (n === draggingNode) return;
+                n.x += n.vx;
+                n.y += n.vy;
+                n.vx *= 0.8;
+                n.vy *= 0.8;
+                
+                // Bound check
+                n.x = Math.max(n.r, Math.min(canvas.width - n.r, n.x));
+                n.y = Math.max(n.r, Math.min(canvas.height - n.r, n.y));
+            });
+        }
+
+        // Draw loop
+        function drawGraph() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+            const profileColor = isDark ? "#bd00ff" : "#7209b7";
+            const preferenceColor = isDark ? "#00ff88" : "#2a9d8f";
+            const defaultColor = isDark ? "#00f2ff" : "#0077b6";
+
+            // Draw Edges
+            ctx.lineWidth = 1;
+            edges.forEach(e => {
+                const n1 = nodes.find(n => n.id === e.source);
+                const n2 = nodes.find(n => n.id === e.target);
+                if (n1 && n2) {
+                    ctx.strokeStyle = isDark ? "rgba(0, 242, 255, 0.15)" : "rgba(0, 119, 182, 0.25)";
+                    ctx.beginPath();
+                    ctx.moveTo(n1.x, n1.y);
+                    ctx.lineTo(n2.x, n2.y);
+                    ctx.stroke();
+                }
+            });
+            
+            // Draw Nodes
+            nodes.forEach(n => {
+                const isHover = n === hoverNode;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r + (isHover ? 3 : 0), 0, Math.PI * 2);
+                
+                // Color mapping by ID or properties
+                if (n.label === "Profile") {
+                    ctx.fillStyle = profileColor;
+                    ctx.shadowColor = profileColor;
+                } else if (n.label === "Preference") {
+                    ctx.fillStyle = preferenceColor;
+                    ctx.shadowColor = preferenceColor;
+                } else {
+                    ctx.fillStyle = defaultColor;
+                    ctx.shadowColor = defaultColor;
+                }
+                
+                ctx.shadowBlur = isHover ? 15 : 5;
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+                
+                // Draw Label under node
+                ctx.fillStyle = isHover 
+                    ? (isDark ? "#fff" : "#1f2937") 
+                    : (isDark ? "rgba(255, 255, 255, 0.7)" : "rgba(31, 41, 55, 0.7)");
+                ctx.font = isHover ? "bold 11px Outfit" : "10px Outfit";
+                ctx.textAlign = "center";
+                ctx.fillText(n.id.substring(0, 15), n.x, n.y + n.r + 14);
+            });
+
+            // Draw Tooltip for Hover Node
+            if (hoverNode) {
+                const pStr = JSON.stringify(hoverNode.properties);
+                ctx.fillStyle = isDark ? "rgba(10, 12, 22, 0.95)" : "rgba(255, 255, 255, 0.95)";
+                ctx.strokeStyle = isDark ? "rgba(0, 242, 255, 0.4)" : "rgba(0, 119, 182, 0.4)";
+                ctx.lineWidth = 1;
+                ctx.fillRect(hoverNode.x + 15, hoverNode.y - 30, 200, 60);
+                ctx.strokeRect(hoverNode.x + 15, hoverNode.y - 30, 200, 60);
+                
+                ctx.fillStyle = isDark ? "#fff" : "#1f2937";
+                ctx.font = "bold 10px Outfit";
+                ctx.textAlign = "left";
+                ctx.fillText(`Label: ${hoverNode.label}`, hoverNode.x + 25, hoverNode.y - 15);
+                
+                const nodeColor = hoverNode.label === "Profile" ? profileColor : (hoverNode.label === "Preference" ? preferenceColor : defaultColor);
+                ctx.fillStyle = nodeColor;
+                ctx.fillText(`ID: ${hoverNode.id.substring(0, 18)}`, hoverNode.x + 25, hoverNode.y);
+                ctx.fillStyle = isDark ? "rgba(255, 255, 255, 0.6)" : "rgba(31, 41, 55, 0.6)";
+                ctx.fillText(`Prop: ${pStr.substring(0, 30)}...`, hoverNode.x + 25, hoverNode.y + 15);
+            }
+        }
+
+        // Animation Loop
+        function animate() {
+            updateGraphPhysics();
+            drawGraph();
+            requestAnimationFrame(animate);
+        }
+
+        // Node drag & hover events
+        canvas.addEventListener("mousemove", (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            
+            if (draggingNode) {
+                draggingNode.x = mx;
+                draggingNode.y = my;
+                return;
+            }
+            
+            // Find hover candidate
+            hoverNode = null;
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                const dx = n.x - mx;
+                const dy = n.y - my;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < n.r + 5) {
+                    hoverNode = n;
+                    break;
+                }
+            }
+        });
+
+        canvas.addEventListener("mousedown", (e) => {
+            if (hoverNode) {
+                draggingNode = hoverNode;
+            }
+        });
+
+        window.addEventListener("mouseup", () => {
+            draggingNode = null;
+        });
+
+        // --- INIT CORE RUNNERS ---
+        window.addEventListener("DOMContentLoaded", async () => {
+            resizeCanvas();
+            connectSSE();
+            
+            // Trigger periodic dashboard state fetches
+            setInterval(async () => {
+                try {
+                    const r = await fetch("/api/state");
+                    const d = await r.json();
+                    updateTelemetry(d.life_state);
+                    
+                    // Keep telemetry metrics current
+                    const aff = document.getElementById("affinityVal");
+                    aff.innerText = (d.relationship_state.affinity_score || 0).toFixed(1);
+                    if (d.active_task) {
+                        const act = document.getElementById("focusVal");
+                        act.innerText = `${d.life_state.focus_duration_minutes || 0}m (${d.active_task.substring(0, 15)})`;
+                    }
+                } catch(e) {}
+            }, 5000);
+
+            await fetchMemoryData();
+            animate();
+            
+            // Periodically refresh memory node graph from disk
+            setInterval(fetchMemoryData, 10000);
+        });
+    </script>
+</body>
+</html>

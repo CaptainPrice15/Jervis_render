@@ -1,0 +1,37 @@
+openai>=1.30.0
+python-dotenv>=1.0.1
+SpeechRecognition>=3.10.4
+pyttsx3>=2.90
+edge-tts>=6.1.0
+plyer>=2.1.0
+google-api-python-client>=2.108.0
+google-auth-oauthlib>=1.1.0
+psutil>=5.9.0
+selenium>=4.6.0
+wmi>=1.5.1
+pywin32>=306
+pygetwindow>=0.0.9
+schedule>=1.2.1
+pyautogui>=0.9.54
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+mcp>=1.0.0
+sounddevice>=0.4.6
+faster-whisper>=1.0.0
+openwakeword>=0.6.0
+numpy>=1.24.0
+torch>=2.0.0
+torchaudio>=2.0.0
+piper-tts>=1.2.0
+requests>=2.0.0
+scipy>=1.10.0
+noisereduce>=3.0.0
+customtkinter>=5.2.0
+Pillow>=10.0.0
+pyreadline3>=3.5.6
+# Local LLM support (optional)
+llama-cpp-python>=0.2.80; platform_system!="Darwin"
+# NLP and zero-shot classification
+spacy>=3.7.0
+# If using local models via Ollama
+ollama>=0.2.0

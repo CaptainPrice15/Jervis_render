@@ -1,0 +1,62 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Logs and runtime files
+*.log
+*.pid
+*.sqlite3
+*.db
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+
+# Editor and OS files
+.vscode/
+.idea/
+.claude/
+.codex/
+.gemini/
+.DS_Store
+Thumbs.db
+
+# Local development and cache
+graphify-out/cache/
+jarvis_ai/storage/.aws_credentials_backup.json
+jervis_out.txt
+nc.exe
+
+# Graphify temporary/working files
+.graphify_*
+
+# Test artifacts
+extra/tests/test_storage/
+
+# Local database and cli history
+jarvis_ai/storage/memory.json
+jarvis_ai/storage/cli_history.txt

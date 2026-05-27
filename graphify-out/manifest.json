@@ -1,0 +1,902 @@
+{
+  "extra\\final_demo.py": {
+    "mtime": 1778987119.825068,
+    "ast_hash": "77db67ef73a10782164de0ca624d1c04",
+    "semantic_hash": "77db67ef73a10782164de0ca624d1c04"
+  },
+  "extra\\interactive_test.py": {
+    "mtime": 1778987119.8260696,
+    "ast_hash": "f18b18e9f5601831c0bcc583f5e0c4f6",
+    "semantic_hash": "f18b18e9f5601831c0bcc583f5e0c4f6"
+  },
+  "extra\\jarvis_watchdog.py": {
+    "mtime": 1778987119.8260696,
+    "ast_hash": "cef0eb18d62f181b3860d600e80f932b",
+    "semantic_hash": "cef0eb18d62f181b3860d600e80f932b"
+  },
+  "extra\\test_brain.py": {
+    "mtime": 1778987119.8270688,
+    "ast_hash": "0ec6e2d0e0c3e9c9c097f481911cfc74",
+    "semantic_hash": "0ec6e2d0e0c3e9c9c097f481911cfc74"
+  },
+  "extra\\test_command_understanding.py": {
+    "mtime": 1778987119.8280756,
+    "ast_hash": "d9459f42e0ffec5e0f751ab00ad8e2d1",
+    "semantic_hash": "d9459f42e0ffec5e0f751ab00ad8e2d1"
+  },
+  "extra\\test_contextual_awareness.py": {
+    "mtime": 1778987119.8280756,
+    "ast_hash": "021df44d1221d453778d39c1e2f35ed3",
+    "semantic_hash": "021df44d1221d453778d39c1e2f35ed3"
+  },
+  "extra\\test_dag.py": {
+    "mtime": 1778987119.8280756,
+    "ast_hash": "c354f585bb041dbb08b3e34adbc357b3",
+    "semantic_hash": "c354f585bb041dbb08b3e34adbc357b3"
+  },
+  "extra\\test_defense_safe.py": {
+    "mtime": 1778987119.8290684,
+    "ast_hash": "811c6dca8eb31895b11fe791eb817541",
+    "semantic_hash": "811c6dca8eb31895b11fe791eb817541"
+  },
+  "extra\\test_email_calendar_context.py": {
+    "mtime": 1779023726.421492,
+    "ast_hash": "9facbb5832f301de7f580b55f0b3d1ae",
+    "semantic_hash": "9facbb5832f301de7f580b55f0b3d1ae"
+  },
+  "extra\\test_enhanced_brain.py": {
+    "mtime": 1778987119.8290684,
+    "ast_hash": "ce79c38ab82e0874f9cb51a8c0360323",
+    "semantic_hash": "ce79c38ab82e0874f9cb51a8c0360323"
+  },
+  "extra\\test_graph_rag.py": {
+    "mtime": 1778987119.8290684,
+    "ast_hash": "711b3d5612c156089842cff348088809",
+    "semantic_hash": "711b3d5612c156089842cff348088809"
+  },
+  "extra\\test_guardian_direct.py": {
+    "mtime": 1778987119.8300686,
+    "ast_hash": "9bec218f8cf7bddabd6264038d90bda7",
+    "semantic_hash": "9bec218f8cf7bddabd6264038d90bda7"
+  },
+  "extra\\test_power_assistant.py": {
+    "mtime": 1778987119.8300686,
+    "ast_hash": "3d59677bf56c04683574062103469af8",
+    "semantic_hash": "3d59677bf56c04683574062103469af8"
+  },
+  "extra\\test_self_learning.py": {
+    "mtime": 1778987119.8310685,
+    "ast_hash": "fc1bc2e3f95ef5b69ced277cbf48bbf0",
+    "semantic_hash": "fc1bc2e3f95ef5b69ced277cbf48bbf0"
+  },
+  "extra\\test_suggestion.py": {
+    "mtime": 1778987119.8310685,
+    "ast_hash": "98f6c5abb1994ae6df99cd2b564ab554",
+    "semantic_hash": "98f6c5abb1994ae6df99cd2b564ab554"
+  },
+  "extra\\test_suggestion2.py": {
+    "mtime": 1778987119.8310685,
+    "ast_hash": "c77c3ef87a8fb607e59334a77d547d1b",
+    "semantic_hash": "c77c3ef87a8fb607e59334a77d547d1b"
+  },
+  "extra\\test_weather_location.py": {
+    "mtime": 1778987119.8320684,
+    "ast_hash": "5a282834b88f9eff58b3e632e43046c1",
+    "semantic_hash": "5a282834b88f9eff58b3e632e43046c1"
+  },
+  "extra\\tests\\conftest.py": {
+    "mtime": 1779805198.2155356,
+    "ast_hash": "9e016940a80dadd741f0a565e8b2b316",
+    "semantic_hash": "9e016940a80dadd741f0a565e8b2b316"
+  },
+  "extra\\tests\\test_01_config_structured_utils.py": {
+    "mtime": 1779804800.1550262,
+    "ast_hash": "795a510d98229a52e068db9477570ad6",
+    "semantic_hash": "795a510d98229a52e068db9477570ad6"
+  },
+  "extra\\tests\\test_02_memory.py": {
+    "mtime": 1778991229.6875975,
+    "ast_hash": "70c0cff7d3186264e87156f564a516f1",
+    "semantic_hash": "70c0cff7d3186264e87156f564a516f1"
+  },
+  "extra\\tests\\test_03_brain.py": {
+    "mtime": 1779717404.8695667,
+    "ast_hash": "1d22904e05ec04f05cdecef79287cee0",
+    "semantic_hash": "1d22904e05ec04f05cdecef79287cee0"
+  },
+  "extra\\tests\\test_04_llm_backends.py": {
+    "mtime": 1779804800.1565263,
+    "ast_hash": "f33dcc304038f284c2b838b9a5147e0d",
+    "semantic_hash": "f33dcc304038f284c2b838b9a5147e0d"
+  },
+  "extra\\tests\\test_05_tools.py": {
+    "mtime": 1778992048.0520706,
+    "ast_hash": "946ecdc0271945c512490744a58fc13d",
+    "semantic_hash": "946ecdc0271945c512490744a58fc13d"
+  },
+  "extra\\tests\\test_06_bus_engine_actors.py": {
+    "mtime": 1778992415.993093,
+    "ast_hash": "a5a012424cce35814331f664b1fb5929",
+    "semantic_hash": "a5a012424cce35814331f664b1fb5929"
+  },
+  "extra\\tests\\test_07_autonomy_swarm_dag.py": {
+    "mtime": 1779453242.2368932,
+    "ast_hash": "2ab46eb805d333e9d20939e4f2cc8a15",
+    "semantic_hash": "2ab46eb805d333e9d20939e4f2cc8a15"
+  },
+  "extra\\tests\\test_08_life_wellness_relationship_guardian.py": {
+    "mtime": 1778993197.5381627,
+    "ast_hash": "4ec4d19a27f51677845e137b41dd27ff",
+    "semantic_hash": "4ec4d19a27f51677845e137b41dd27ff"
+  },
+  "extra\\tests\\test_09_self_learning_research_code_docs.py": {
+    "mtime": 1779453772.9948864,
+    "ast_hash": "e0cbd52c358d43b17ab1f8e7fe9d8001",
+    "semantic_hash": "e0cbd52c358d43b17ab1f8e7fe9d8001"
+  },
+  "extra\\tests\\test_10_io_plugins_assistant_integration.py": {
+    "mtime": 1779453835.9066608,
+    "ast_hash": "20ea624ee76d971118b41d2780c4100b",
+    "semantic_hash": "20ea624ee76d971118b41d2780c4100b"
+  },
+  "extra\\tests\\test_agent_orchestration.py": {
+    "mtime": 1779281874.201586,
+    "ast_hash": "dc2fa09ee4477b548d196ab9bef93140",
+    "semantic_hash": "dc2fa09ee4477b548d196ab9bef93140"
+  },
+  "graphify-out\\_build_graph.py": {
+    "mtime": 1779284599.810398,
+    "ast_hash": "f1aed367fb9b06423c1ef7e0ab18c15b",
+    "semantic_hash": "f1aed367fb9b06423c1ef7e0ab18c15b"
+  },
+  "graphify-out\\_merge_extract.py": {
+    "mtime": 1778987119.8513377,
+    "ast_hash": "6569b1515b6a3b6d9f1320d90b80e6b6",
+    "semantic_hash": "6569b1515b6a3b6d9f1320d90b80e6b6"
+  },
+  "graphify-out\\_merge_semantic.py": {
+    "mtime": 1778987119.8523388,
+    "ast_hash": "3fe4c40966f7aa0d41ee035abaec2cbf",
+    "semantic_hash": "3fe4c40966f7aa0d41ee035abaec2cbf"
+  },
+  "graphify-out\\_run_ast.py": {
+    "mtime": 1778987119.8523388,
+    "ast_hash": "c9f495fd7149b63c69c82fa380f567fb",
+    "semantic_hash": "c9f495fd7149b63c69c82fa380f567fb"
+  },
+  "graphify-out\\_split_chunks.py": {
+    "mtime": 1778987119.8533387,
+    "ast_hash": "217ffe2d19210f936bf584bef9dab364",
+    "semantic_hash": "217ffe2d19210f936bf584bef9dab364"
+  },
+  "graphify-out\\_update_detect.py": {
+    "mtime": 1778987119.8533387,
+    "ast_hash": "99ee289f90591145d708543f824a83c9",
+    "semantic_hash": "99ee289f90591145d708543f824a83c9"
+  },
+  "graphify-out\\_update_finish.py": {
+    "mtime": 1778987119.8533387,
+    "ast_hash": "f9fcf7ebd434dacc068b337f4bc5db25",
+    "semantic_hash": "f9fcf7ebd434dacc068b337f4bc5db25"
+  },
+  "graphify-out\\_update_pipeline.py": {
+    "mtime": 1778987119.8545232,
+    "ast_hash": "d6631eb51f9fdf7f2fe6b68abec95c17",
+    "semantic_hash": "d6631eb51f9fdf7f2fe6b68abec95c17"
+  },
+  "jarvis_ai\\agentic_loop.py": {
+    "mtime": 1779073013.2501433,
+    "ast_hash": "9dfecfcd83433d6b715003367e4cb437",
+    "semantic_hash": "9dfecfcd83433d6b715003367e4cb437"
+  },
+  "jarvis_ai\\api_client.py": {
+    "mtime": 1778988303.1856875,
+    "ast_hash": "be38f024c4ae198b671cef19d0ac6090",
+    "semantic_hash": "be38f024c4ae198b671cef19d0ac6090"
+  },
+  "jarvis_ai\\assistant.py": {
+    "mtime": 1779715617.8537095,
+    "ast_hash": "66f6ab3fe5d15d11e47dca6bc8ed3316",
+    "semantic_hash": "66f6ab3fe5d15d11e47dca6bc8ed3316"
+  },
+  "jarvis_ai\\background_tasks.py": {
+    "mtime": 1779073013.2511435,
+    "ast_hash": "44488194343113b3c59c2acbbf847853",
+    "semantic_hash": "44488194343113b3c59c2acbbf847853"
+  },
+  "jarvis_ai\\brain.py": {
+    "mtime": 1779718261.0276737,
+    "ast_hash": "c90f191bfb4b55804827942486c2a51a",
+    "semantic_hash": "c90f191bfb4b55804827942486c2a51a"
+  },
+  "jarvis_ai\\bus.py": {
+    "mtime": 1779073013.252144,
+    "ast_hash": "eae8b9eb7e2e6d8c152cc22c03c74bfe",
+    "semantic_hash": "eae8b9eb7e2e6d8c152cc22c03c74bfe"
+  },
+  "jarvis_ai\\clipboard_utils.py": {
+    "mtime": 1778987419.3168082,
+    "ast_hash": "4633b1d13e3d1d418a474161a4b14c1d",
+    "semantic_hash": "4633b1d13e3d1d418a474161a4b14c1d"
+  },
+  "jarvis_ai\\code_interpreter.py": {
+    "mtime": 1778993458.5893025,
+    "ast_hash": "a7a72d37433ffd0d41f7f1ce6c4c1659",
+    "semantic_hash": "a7a72d37433ffd0d41f7f1ce6c4c1659"
+  },
+  "jarvis_ai\\config.py": {
+    "mtime": 1779716463.1440837,
+    "ast_hash": "f17a99e572d11f66988db9b2dbbb33b8",
+    "semantic_hash": "f17a99e572d11f66988db9b2dbbb33b8"
+  },
+  "jarvis_ai\\db_client.py": {
+    "mtime": 1778991821.9381056,
+    "ast_hash": "4af97ac6ec951baf8d32d504129c11de",
+    "semantic_hash": "4af97ac6ec951baf8d32d504129c11de"
+  },
+  "jarvis_ai\\document_reader.py": {
+    "mtime": 1779505853.5268903,
+    "ast_hash": "47e9a9d90d8d74c87414a6c5c1a419db",
+    "semantic_hash": "47e9a9d90d8d74c87414a6c5c1a419db"
+  },
+  "jarvis_ai\\email_calendar_context.py": {
+    "mtime": 1779073013.2541435,
+    "ast_hash": "d2ea437d4bee97bf5633a2e7950c3093",
+    "semantic_hash": "d2ea437d4bee97bf5633a2e7950c3093"
+  },
+  "jarvis_ai\\email_client.py": {
+    "mtime": 1779073013.254644,
+    "ast_hash": "e0b5c1e527345a15a1fc7eccbb34df92",
+    "semantic_hash": "e0b5c1e527345a15a1fc7eccbb34df92"
+  },
+  "jarvis_ai\\guardian.py": {
+    "mtime": 1779593685.3617065,
+    "ast_hash": "aae9252b37954ce052fd6c7ba833aa81",
+    "semantic_hash": "aae9252b37954ce052fd6c7ba833aa81"
+  },
+  "jarvis_ai\\gui.py": {
+    "mtime": 1779715153.344671,
+    "ast_hash": "8cd37e9a43b80183fba5f53f646fb9e2",
+    "semantic_hash": "8cd37e9a43b80183fba5f53f646fb9e2"
+  },
+  "jarvis_ai\\hotword.py": {
+    "mtime": 1779073013.2551434,
+    "ast_hash": "0271be51025c1c2cefb869fbc8aa978b",
+    "semantic_hash": "0271be51025c1c2cefb869fbc8aa978b"
+  },
+  "jarvis_ai\\jarvis_calendar.py": {
+    "mtime": 1779073013.2561474,
+    "ast_hash": "bfd7b9669de355b1326da26cab1cf4f0",
+    "semantic_hash": "bfd7b9669de355b1326da26cab1cf4f0"
+  },
+  "jarvis_ai\\life_context.py": {
+    "mtime": 1779073013.2561474,
+    "ast_hash": "bd12f6afb6cca93839d5cfe40e582281",
+    "semantic_hash": "bd12f6afb6cca93839d5cfe40e582281"
+  },
+  "jarvis_ai\\llm.py": {
+    "mtime": 1779849074.6238933,
+    "ast_hash": "0e5bf00435779cb2020b6bd92de065b0",
+    "semantic_hash": "0e5bf00435779cb2020b6bd92de065b0"
+  },
+  "jarvis_ai\\main.py": {
+    "mtime": 1779715136.7379284,
+    "ast_hash": "7b4ac8d5f494a41a3cffdb53289a25c3",
+    "semantic_hash": "7b4ac8d5f494a41a3cffdb53289a25c3"
+  },
+  "jarvis_ai\\mcp_client.py": {
+    "mtime": 1779073013.257666,
+    "ast_hash": "8ebe404d2afa1b5b76cd49698fb72100",
+    "semantic_hash": "8ebe404d2afa1b5b76cd49698fb72100"
+  },
+  "jarvis_ai\\memory.py": {
+    "mtime": 1779716886.7070177,
+    "ast_hash": "389895850418a1f65cf0b5d60c727406",
+    "semantic_hash": "389895850418a1f65cf0b5d60c727406"
+  },
+  "jarvis_ai\\notifications.py": {
+    "mtime": 1778987119.874624,
+    "ast_hash": "ad35b5a0e5938681d85a4798402540be",
+    "semantic_hash": "ad35b5a0e5938681d85a4798402540be"
+  },
+  "jarvis_ai\\relationship.py": {
+    "mtime": 1779073013.2586653,
+    "ast_hash": "1338fac873f9e3d664d21d8a6acd7de5",
+    "semantic_hash": "1338fac873f9e3d664d21d8a6acd7de5"
+  },
+  "jarvis_ai\\research_agent.py": {
+    "mtime": 1778987431.3958967,
+    "ast_hash": "9e18952a21e1b8a1b7b9c1eb857c8b0e",
+    "semantic_hash": "9e18952a21e1b8a1b7b9c1eb857c8b0e"
+  },
+  "jarvis_ai\\self_learning.py": {
+    "mtime": 1779073013.259166,
+    "ast_hash": "eeceafac2cb1e44f2bfd648301c3e7bd",
+    "semantic_hash": "eeceafac2cb1e44f2bfd648301c3e7bd"
+  },
+  "jarvis_ai\\structured.py": {
+    "mtime": 1778987434.326884,
+    "ast_hash": "c80308eb5e22e74931c2a0836c72b31c",
+    "semantic_hash": "c80308eb5e22e74931c2a0836c72b31c"
+  },
+  "jarvis_ai\\suggestion.py": {
+    "mtime": 1779073013.2596655,
+    "ast_hash": "cbc7cc94d4f11e56ab860de8c53daf4b",
+    "semantic_hash": "cbc7cc94d4f11e56ab860de8c53daf4b"
+  },
+  "jarvis_ai\\system_logger.py": {
+    "mtime": 1779716459.49335,
+    "ast_hash": "d1814fd166a31d3156856ef4e5ac60fd",
+    "semantic_hash": "d1814fd166a31d3156856ef4e5ac60fd"
+  },
+  "jarvis_ai\\term.py": {
+    "mtime": 1778987119.8766222,
+    "ast_hash": "e14f448d5ec272ba5136066c7b6010c7",
+    "semantic_hash": "e14f448d5ec272ba5136066c7b6010c7"
+  },
+  "jarvis_ai\\tools.py": {
+    "mtime": 1779713995.0044563,
+    "ast_hash": "468edb209fb958919beade64718e7aed",
+    "semantic_hash": "468edb209fb958919beade64718e7aed"
+  },
+  "jarvis_ai\\tool_synthesis.py": {
+    "mtime": 1779073013.2611668,
+    "ast_hash": "7cd97226803f0b413d5002b41c568690",
+    "semantic_hash": "7cd97226803f0b413d5002b41c568690"
+  },
+  "jarvis_ai\\vision.py": {
+    "mtime": 1779505853.534891,
+    "ast_hash": "83c3418c8f77b7ce95c2c37c10bcc7c3",
+    "semantic_hash": "83c3418c8f77b7ce95c2c37c10bcc7c3"
+  },
+  "jarvis_ai\\voice.py": {
+    "mtime": 1779540158.7058873,
+    "ast_hash": "94a08c8eace83d006d7e2cfbc591c83f",
+    "semantic_hash": "94a08c8eace83d006d7e2cfbc591c83f"
+  },
+  "jarvis_ai\\voice_recognition.py": {
+    "mtime": 1779541574.6138504,
+    "ast_hash": "d55635ff40aa685f712a4c21b12cda4d",
+    "semantic_hash": "d55635ff40aa685f712a4c21b12cda4d"
+  },
+  "jarvis_ai\\wellness.py": {
+    "mtime": 1779073013.262666,
+    "ast_hash": "e975d1fd9b3469ca8ab14bb2962dbdfb",
+    "semantic_hash": "e975d1fd9b3469ca8ab14bb2962dbdfb"
+  },
+  "jarvis_ai\\workspace_rag.py": {
+    "mtime": 1779507300.5070915,
+    "ast_hash": "87a4a46e901acdfd4410126ad30af77c",
+    "semantic_hash": "87a4a46e901acdfd4410126ad30af77c"
+  },
+  "jarvis_ai\\__init__.py": {
+    "mtime": 1776228978.890249,
+    "ast_hash": "8814ebb02ccd7144f02d7c7b54b8b764",
+    "semantic_hash": "8814ebb02ccd7144f02d7c7b54b8b764"
+  },
+  "jarvis_ai\\actors\\assistant.py": {
+    "mtime": 1779512797.0143445,
+    "ast_hash": "60d07f720bdb35798e5429fcee2569b3",
+    "semantic_hash": "60d07f720bdb35798e5429fcee2569b3"
+  },
+  "jarvis_ai\\actors\\autonomy.py": {
+    "mtime": 1779072954.3478289,
+    "ast_hash": "cd785465b5e2bdc22656536516553d9a",
+    "semantic_hash": "cd785465b5e2bdc22656536516553d9a"
+  },
+  "jarvis_ai\\actors\\guardian.py": {
+    "mtime": 1779513691.3508427,
+    "ast_hash": "e6f0421ec184731a79a268ec60e79872",
+    "semantic_hash": "e6f0421ec184731a79a268ec60e79872"
+  },
+  "jarvis_ai\\actors\\hotword.py": {
+    "mtime": 1779713994.9919376,
+    "ast_hash": "0f273fa4468cd03867e4937fc288d481",
+    "semantic_hash": "0f273fa4468cd03867e4937fc288d481"
+  },
+  "jarvis_ai\\actors\\io.py": {
+    "mtime": 1779713994.99294,
+    "ast_hash": "3b6dd23c1299bb337beae6d1b31090ba",
+    "semantic_hash": "3b6dd23c1299bb337beae6d1b31090ba"
+  },
+  "jarvis_ai\\actors\\knowledge.py": {
+    "mtime": 1779072954.3503292,
+    "ast_hash": "12d1848626f956bf9e9f2bf882b898ac",
+    "semantic_hash": "12d1848626f956bf9e9f2bf882b898ac"
+  },
+  "jarvis_ai\\actors\\life.py": {
+    "mtime": 1779073013.2651658,
+    "ast_hash": "23956bcc20d4d38006f415f387c3962c",
+    "semantic_hash": "23956bcc20d4d38006f415f387c3962c"
+  },
+  "jarvis_ai\\actors\\notifier.py": {
+    "mtime": 1779073013.2651658,
+    "ast_hash": "9ec38315fce9662de7fa514bb7107e0a",
+    "semantic_hash": "9ec38315fce9662de7fa514bb7107e0a"
+  },
+  "jarvis_ai\\actors\\orchestrator.py": {
+    "mtime": 1779072954.3523285,
+    "ast_hash": "5bb5d7d7e5b78a258be0c987f8cd4e78",
+    "semantic_hash": "5bb5d7d7e5b78a258be0c987f8cd4e78"
+  },
+  "jarvis_ai\\actors\\relationship.py": {
+    "mtime": 1779073013.2661695,
+    "ast_hash": "c933d1cc8d22a8503b3296c526b0ccd2",
+    "semantic_hash": "c933d1cc8d22a8503b3296c526b0ccd2"
+  },
+  "jarvis_ai\\actors\\wellness.py": {
+    "mtime": 1779073013.2661695,
+    "ast_hash": "a5e4656297aec9d1e7d55378a9ac5478",
+    "semantic_hash": "a5e4656297aec9d1e7d55378a9ac5478"
+  },
+  "jarvis_ai\\actors\\__init__.py": {
+    "mtime": 1778901313.5686038,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "jarvis_ai\\agents\\agent_selector.py": {
+    "mtime": 1779281874.2031095,
+    "ast_hash": "ba0b8f19589123e574947a98fd9b4769",
+    "semantic_hash": "ba0b8f19589123e574947a98fd9b4769"
+  },
+  "jarvis_ai\\agents\\agent_state_persistence.py": {
+    "mtime": 1779281874.2036097,
+    "ast_hash": "21f45cd80e08c70615c4d66344fc981b",
+    "semantic_hash": "21f45cd80e08c70615c4d66344fc981b"
+  },
+  "jarvis_ai\\agents\\analytics.py": {
+    "mtime": 1779281874.204111,
+    "ast_hash": "b6515bd7266b211edec60be80908b56d",
+    "semantic_hash": "b6515bd7266b211edec60be80908b56d"
+  },
+  "jarvis_ai\\agents\\automation_agent.py": {
+    "mtime": 1779281874.2046096,
+    "ast_hash": "96f1120fff9e153dcd529ffe3d724599",
+    "semantic_hash": "96f1120fff9e153dcd529ffe3d724599"
+  },
+  "jarvis_ai\\agents\\base.py": {
+    "mtime": 1779713994.9939387,
+    "ast_hash": "572880e96da80a2f643a713598781110",
+    "semantic_hash": "572880e96da80a2f643a713598781110"
+  },
+  "jarvis_ai\\agents\\capability_expander.py": {
+    "mtime": 1779281874.2046096,
+    "ast_hash": "c5b2f3f6f459a0e8472ccbee7b73d593",
+    "semantic_hash": "c5b2f3f6f459a0e8472ccbee7b73d593"
+  },
+  "jarvis_ai\\agents\\coding_agent.py": {
+    "mtime": 1779023726.6314325,
+    "ast_hash": "efa068fb7490671e2a2abd5294a6292b",
+    "semantic_hash": "efa068fb7490671e2a2abd5294a6292b"
+  },
+  "jarvis_ai\\agents\\collaboration.py": {
+    "mtime": 1779281874.2051094,
+    "ast_hash": "f26f401c8957dfffa00147e213718d26",
+    "semantic_hash": "f26f401c8957dfffa00147e213718d26"
+  },
+  "jarvis_ai\\agents\\confidence.py": {
+    "mtime": 1779281874.2056098,
+    "ast_hash": "e8af54766b959f99960931a9fe666a5e",
+    "semantic_hash": "e8af54766b959f99960931a9fe666a5e"
+  },
+  "jarvis_ai\\agents\\consensus.py": {
+    "mtime": 1779281874.206111,
+    "ast_hash": "eecf2ca44c3f76658c053e961864ae09",
+    "semantic_hash": "eecf2ca44c3f76658c053e961864ae09"
+  },
+  "jarvis_ai\\agents\\data_analyst_agent.py": {
+    "mtime": 1779281874.2066107,
+    "ast_hash": "11106771ec13a4a68745b79069de2841",
+    "semantic_hash": "11106771ec13a4a68745b79069de2841"
+  },
+  "jarvis_ai\\agents\\data_analyst_agent_test.py": {
+    "mtime": 1779419346.692151,
+    "ast_hash": "4cca1931deb2e66da67a12184f7298d2",
+    "semantic_hash": "4cca1931deb2e66da67a12184f7298d2"
+  },
+  "jarvis_ai\\agents\\documentation_agent.py": {
+    "mtime": 1779281874.207122,
+    "ast_hash": "4f88a908b582f65520fc0138d9cd0fed",
+    "semantic_hash": "4f88a908b582f65520fc0138d9cd0fed"
+  },
+  "jarvis_ai\\agents\\email_agent.py": {
+    "mtime": 1779023726.6319325,
+    "ast_hash": "35c66cfda752081716f50bc379ca741d",
+    "semantic_hash": "35c66cfda752081716f50bc379ca741d"
+  },
+  "jarvis_ai\\agents\\factory.py": {
+    "mtime": 1779281874.2076094,
+    "ast_hash": "a6297688038885be61fb262e592e8b66",
+    "semantic_hash": "a6297688038885be61fb262e592e8b66"
+  },
+  "jarvis_ai\\agents\\failure.py": {
+    "mtime": 1779281874.208113,
+    "ast_hash": "5b96c5091e25f9923c886c2c953c05d0",
+    "semantic_hash": "5b96c5091e25f9923c886c2c953c05d0"
+  },
+  "jarvis_ai\\agents\\health.py": {
+    "mtime": 1779281874.2086139,
+    "ast_hash": "5e5e6fde56521efc97cd6a6b3e1aa822",
+    "semantic_hash": "5e5e6fde56521efc97cd6a6b3e1aa822"
+  },
+  "jarvis_ai\\agents\\health_test.py": {
+    "mtime": 1779281874.2096124,
+    "ast_hash": "ccf148cb461e258d3955277e699584fa",
+    "semantic_hash": "ccf148cb461e258d3955277e699584fa"
+  },
+  "jarvis_ai\\agents\\hierarchy.py": {
+    "mtime": 1779281874.2101102,
+    "ast_hash": "6051c4315b513fb1897e9195feeb3b65",
+    "semantic_hash": "6051c4315b513fb1897e9195feeb3b65"
+  },
+  "jarvis_ai\\agents\\human_loop.py": {
+    "mtime": 1779281874.210612,
+    "ast_hash": "3566f3b01efad333ed0ec25fe5333d01",
+    "semantic_hash": "3566f3b01efad333ed0ec25fe5333d01"
+  },
+  "jarvis_ai\\agents\\learning.py": {
+    "mtime": 1779281874.211619,
+    "ast_hash": "ac87e40a24c6d3175a90d3a6cb41c4e7",
+    "semantic_hash": "ac87e40a24c6d3175a90d3a6cb41c4e7"
+  },
+  "jarvis_ai\\agents\\learning_agent.py": {
+    "mtime": 1779281874.211619,
+    "ast_hash": "2f7cd9ab4a9e0ab750df46db88097f76",
+    "semantic_hash": "2f7cd9ab4a9e0ab750df46db88097f76"
+  },
+  "jarvis_ai\\agents\\lifecycle.py": {
+    "mtime": 1779281874.2126372,
+    "ast_hash": "2acb2bf5accb93022a1d47e7831fd4de",
+    "semantic_hash": "2acb2bf5accb93022a1d47e7831fd4de"
+  },
+  "jarvis_ai\\agents\\lifecycle_test.py": {
+    "mtime": 1779281874.2131424,
+    "ast_hash": "aa67362e3fb706fff8ea861d84b69376",
+    "semantic_hash": "aa67362e3fb706fff8ea861d84b69376"
+  },
+  "jarvis_ai\\agents\\load_balancer.py": {
+    "mtime": 1779281874.213643,
+    "ast_hash": "82a6904f8aa004de51b79db863c79ec0",
+    "semantic_hash": "82a6904f8aa004de51b79db863c79ec0"
+  },
+  "jarvis_ai\\agents\\manager.py": {
+    "mtime": 1779713994.9939387,
+    "ast_hash": "cfe6e22cb41b86a395c9584e32f2a965",
+    "semantic_hash": "cfe6e22cb41b86a395c9584e32f2a965"
+  },
+  "jarvis_ai\\agents\\message_parser.py": {
+    "mtime": 1779281874.214143,
+    "ast_hash": "ef54b4527eb6725024e0dcf1cbdff95e",
+    "semantic_hash": "ef54b4527eb6725024e0dcf1cbdff95e"
+  },
+  "jarvis_ai\\agents\\metrics_exporter.py": {
+    "mtime": 1779281874.2151477,
+    "ast_hash": "93b5a3f07e48803cb251b3044982004f",
+    "semantic_hash": "93b5a3f07e48803cb251b3044982004f"
+  },
+  "jarvis_ai\\agents\\music_agent.py": {
+    "mtime": 1779023726.632432,
+    "ast_hash": "c523ec8c164b70afe0b7b65fbc285544",
+    "semantic_hash": "c523ec8c164b70afe0b7b65fbc285544"
+  },
+  "jarvis_ai\\agents\\orchestration.py": {
+    "mtime": 1779281874.215653,
+    "ast_hash": "ca040c07d413b6c0146739912a809c4b",
+    "semantic_hash": "ca040c07d413b6c0146739912a809c4b"
+  },
+  "jarvis_ai\\agents\\planner_agent.py": {
+    "mtime": 1779281874.215653,
+    "ast_hash": "83ff6183c2b6ef1fed89184f5b8d1d87",
+    "semantic_hash": "83ff6183c2b6ef1fed89184f5b8d1d87"
+  },
+  "jarvis_ai\\agents\\prompt_optimizer.py": {
+    "mtime": 1779281874.216153,
+    "ast_hash": "28a727c4d2b92a14a2518a5f7ef0123a",
+    "semantic_hash": "28a727c4d2b92a14a2518a5f7ef0123a"
+  },
+  "jarvis_ai\\agents\\protocol.py": {
+    "mtime": 1779281874.2166533,
+    "ast_hash": "2675b703e8314baa9ddb7912d7ff9ed0",
+    "semantic_hash": "2675b703e8314baa9ddb7912d7ff9ed0"
+  },
+  "jarvis_ai\\agents\\recovery.py": {
+    "mtime": 1779281874.2172763,
+    "ast_hash": "b8f48e93c059f28376939db0ce2a382f",
+    "semantic_hash": "b8f48e93c059f28376939db0ce2a382f"
+  },
+  "jarvis_ai\\agents\\recovery_test.py": {
+    "mtime": 1779281874.2172763,
+    "ast_hash": "a3245bd5a2500f6f5f5a54c7a4023a44",
+    "semantic_hash": "a3245bd5a2500f6f5f5a54c7a4023a44"
+  },
+  "jarvis_ai\\agents\\research_agent.py": {
+    "mtime": 1779023726.6329322,
+    "ast_hash": "0bef0033a891de3601a0740fc14fc53c",
+    "semantic_hash": "0bef0033a891de3601a0740fc14fc53c"
+  },
+  "jarvis_ai\\agents\\resource_manager.py": {
+    "mtime": 1779281874.2181604,
+    "ast_hash": "6938fcb2e2671cad28f2ae6891eca17f",
+    "semantic_hash": "6938fcb2e2671cad28f2ae6891eca17f"
+  },
+  "jarvis_ai\\agents\\scheduler.py": {
+    "mtime": 1779281874.2181604,
+    "ast_hash": "35816ad4b969bfc5dfc66f7bea65fce0",
+    "semantic_hash": "35816ad4b969bfc5dfc66f7bea65fce0"
+  },
+  "jarvis_ai\\agents\\security_agent.py": {
+    "mtime": 1779281874.2191658,
+    "ast_hash": "ad8c6e6df6e568b6419658adb60610d2",
+    "semantic_hash": "ad8c6e6df6e568b6419658adb60610d2"
+  },
+  "jarvis_ai\\agents\\shared_memory.py": {
+    "mtime": 1779281874.2196703,
+    "ast_hash": "2879bbc3d8a4411cbb7cbb6575f2872c",
+    "semantic_hash": "2879bbc3d8a4411cbb7cbb6575f2872c"
+  },
+  "jarvis_ai\\agents\\specialization_manager.py": {
+    "mtime": 1779281874.2201655,
+    "ast_hash": "e0ad36060ada5c69a87f6e8d36978f9b",
+    "semantic_hash": "e0ad36060ada5c69a87f6e8d36978f9b"
+  },
+  "jarvis_ai\\agents\\supervisor.py": {
+    "mtime": 1779281874.2201655,
+    "ast_hash": "cbc69a3fe4938f025d0aae615241e42e",
+    "semantic_hash": "cbc69a3fe4938f025d0aae615241e42e"
+  },
+  "jarvis_ai\\agents\\system_agent.py": {
+    "mtime": 1779023726.6329322,
+    "ast_hash": "f63abbdf9602bad2385782af02e2fb4b",
+    "semantic_hash": "f63abbdf9602bad2385782af02e2fb4b"
+  },
+  "jarvis_ai\\agents\\testing_agent.py": {
+    "mtime": 1779281874.2216716,
+    "ast_hash": "0008f81e67ee2d77d30dde07eb066252",
+    "semantic_hash": "0008f81e67ee2d77d30dde07eb066252"
+  },
+  "jarvis_ai\\agents\\test_hierarchy.py": {
+    "mtime": 1779281874.2206676,
+    "ast_hash": "2055ac4c35d990dec1ae51ded3006111",
+    "semantic_hash": "2055ac4c35d990dec1ae51ded3006111"
+  },
+  "jarvis_ai\\agents\\test_lifecycle.py": {
+    "mtime": 1779281874.2206676,
+    "ast_hash": "49426ea5f79ff95051bf61c033f2e4da",
+    "semantic_hash": "49426ea5f79ff95051bf61c033f2e4da"
+  },
+  "jarvis_ai\\agents\\tool_learner.py": {
+    "mtime": 1779281874.2216716,
+    "ast_hash": "5eee81f19d7417660c0504c3e008e342",
+    "semantic_hash": "5eee81f19d7417660c0504c3e008e342"
+  },
+  "jarvis_ai\\agents\\tool_negotiation.py": {
+    "mtime": 1779281874.2216716,
+    "ast_hash": "051488ff8b5249632bea3d3a318b7d12",
+    "semantic_hash": "051488ff8b5249632bea3d3a318b7d12"
+  },
+  "jarvis_ai\\agents\\validation.py": {
+    "mtime": 1779281874.2226875,
+    "ast_hash": "65b3a6b2936bad9e31737adbf8f2bab5",
+    "semantic_hash": "65b3a6b2936bad9e31737adbf8f2bab5"
+  },
+  "jarvis_ai\\agents\\verification.py": {
+    "mtime": 1779281874.2231925,
+    "ast_hash": "0c3423477c2005bf5644d9cff10c25ec",
+    "semantic_hash": "0c3423477c2005bf5644d9cff10c25ec"
+  },
+  "jarvis_ai\\agents\\youtube_agent.py": {
+    "mtime": 1779023726.633432,
+    "ast_hash": "0f21d25577930469c975335a4a20c6ad",
+    "semantic_hash": "0f21d25577930469c975335a4a20c6ad"
+  },
+  "jarvis_ai\\agents\\__init__.py": {
+    "mtime": 1779505853.5188906,
+    "ast_hash": "3fc623cca90f72a2e7866a367d0907cc",
+    "semantic_hash": "3fc623cca90f72a2e7866a367d0907cc"
+  },
+  "jarvis_ai\\autonomy\\a2a.py": {
+    "mtime": 1779713994.996301,
+    "ast_hash": "67aa537daf53ea4dfabb3328491c97cd",
+    "semantic_hash": "67aa537daf53ea4dfabb3328491c97cd"
+  },
+  "jarvis_ai\\autonomy\\ambient.py": {
+    "mtime": 1779072954.3573647,
+    "ast_hash": "85747c0806fbf0e020f302b35435fef0",
+    "semantic_hash": "85747c0806fbf0e020f302b35435fef0"
+  },
+  "jarvis_ai\\autonomy\\dag.py": {
+    "mtime": 1779072954.3573647,
+    "ast_hash": "38f0355cb30a59d484a5ffa6960f1e61",
+    "semantic_hash": "38f0355cb30a59d484a5ffa6960f1e61"
+  },
+  "jarvis_ai\\autonomy\\executor.py": {
+    "mtime": 1779072954.3583643,
+    "ast_hash": "0de2140acc513ec1e29f2abf6e376805",
+    "semantic_hash": "0de2140acc513ec1e29f2abf6e376805"
+  },
+  "jarvis_ai\\autonomy\\loop.py": {
+    "mtime": 1779713994.996948,
+    "ast_hash": "7a47cbdd3d5744b86ebe390321df5d60",
+    "semantic_hash": "7a47cbdd3d5744b86ebe390321df5d60"
+  },
+  "jarvis_ai\\autonomy\\maintenance.py": {
+    "mtime": 1779073013.2686872,
+    "ast_hash": "c7d6afeb12d73537ed48a5e543d3b839",
+    "semantic_hash": "c7d6afeb12d73537ed48a5e543d3b839"
+  },
+  "jarvis_ai\\autonomy\\manager.py": {
+    "mtime": 1779072954.359365,
+    "ast_hash": "9ae99688ce46b5d352a9b8e57b23b0b2",
+    "semantic_hash": "9ae99688ce46b5d352a9b8e57b23b0b2"
+  },
+  "jarvis_ai\\autonomy\\scheduler.py": {
+    "mtime": 1779072954.359864,
+    "ast_hash": "5d39d3aea96f018b34ec4e083cf6bbce",
+    "semantic_hash": "5d39d3aea96f018b34ec4e083cf6bbce"
+  },
+  "jarvis_ai\\autonomy\\self_correction.py": {
+    "mtime": 1779281874.2241926,
+    "ast_hash": "1d249e635426189cbf2d26507a071534",
+    "semantic_hash": "1d249e635426189cbf2d26507a071534"
+  },
+  "jarvis_ai\\autonomy\\swarm.py": {
+    "mtime": 1779073013.269187,
+    "ast_hash": "73ef15407ee000a5d2dbb38961ca0961",
+    "semantic_hash": "73ef15407ee000a5d2dbb38961ca0961"
+  },
+  "jarvis_ai\\autonomy\\triggers.py": {
+    "mtime": 1779073013.269187,
+    "ast_hash": "2331ae36dd075ba799c725650351b08b",
+    "semantic_hash": "2331ae36dd075ba799c725650351b08b"
+  },
+  "jarvis_ai\\autonomy\\__init__.py": {
+    "mtime": 1779281874.2236924,
+    "ast_hash": "b7931909110b208744db760ceb6a555d",
+    "semantic_hash": "b7931909110b208744db760ceb6a555d"
+  },
+  "jarvis_ai\\core\\engine.py": {
+    "mtime": 1779072954.3618658,
+    "ast_hash": "dabe31adc33cae3100fc709053633f01",
+    "semantic_hash": "dabe31adc33cae3100fc709053633f01"
+  },
+  "jarvis_ai\\core\\__init__.py": {
+    "mtime": 1778901313.5766096,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "jarvis_ai\\interfaces\\actor.py": {
+    "mtime": 1779073013.2706864,
+    "ast_hash": "e310b84c83b6fb4684d39aa2f5c95d81",
+    "semantic_hash": "e310b84c83b6fb4684d39aa2f5c95d81"
+  },
+  "jarvis_ai\\interfaces\\memory.py": {
+    "mtime": 1779073013.2711868,
+    "ast_hash": "c1ed04253234aa3a1d710de8847b853d",
+    "semantic_hash": "c1ed04253234aa3a1d710de8847b853d"
+  },
+  "jarvis_ai\\interfaces\\tools.py": {
+    "mtime": 1779713994.9989486,
+    "ast_hash": "a387251dd7b6436fa15ad5296f3ef860",
+    "semantic_hash": "a387251dd7b6436fa15ad5296f3ef860"
+  },
+  "jarvis_ai\\interfaces\\__init__.py": {
+    "mtime": 1778856539.268953,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "jarvis_ai\\orchestrator\\action.py": {
+    "mtime": 1779072954.3643644,
+    "ast_hash": "bbcf48d31f105911359142c3a11be8c0",
+    "semantic_hash": "bbcf48d31f105911359142c3a11be8c0"
+  },
+  "jarvis_ai\\orchestrator\\automation_actions.py": {
+    "mtime": 1779072954.364865,
+    "ast_hash": "11269593a3221dff50c4f83ebf08b061",
+    "semantic_hash": "11269593a3221dff50c4f83ebf08b061"
+  },
+  "jarvis_ai\\orchestrator\\defense_actions.py": {
+    "mtime": 1779072954.3653646,
+    "ast_hash": "7701da1ba92006f56af5b19d86517c3a",
+    "semantic_hash": "7701da1ba92006f56af5b19d86517c3a"
+  },
+  "jarvis_ai\\orchestrator\\manager.py": {
+    "mtime": 1779072954.3653646,
+    "ast_hash": "b406b05d8aa12b90e458f8461002410c",
+    "semantic_hash": "b406b05d8aa12b90e458f8461002410c"
+  },
+  "jarvis_ai\\orchestrator\\__init__.py": {
+    "mtime": 1778594662.5065405,
+    "ast_hash": "d37b1fd0f922f1ed7ee35c4e6f5ef608",
+    "semantic_hash": "d37b1fd0f922f1ed7ee35c4e6f5ef608"
+  },
+  "jarvis_ai\\plugins\\calculator_tool.py": {
+    "mtime": 1778904780.720645,
+    "ast_hash": "faecfdbdfaef250eb7ce9c8be9ed4c00",
+    "semantic_hash": "faecfdbdfaef250eb7ce9c8be9ed4c00"
+  },
+  "jarvis_ai\\plugins\\joke_tool.py": {
+    "mtime": 1778904734.9534657,
+    "ast_hash": "047d1cdf5b3d27618b009d44ba1627b1",
+    "semantic_hash": "047d1cdf5b3d27618b009d44ba1627b1"
+  },
+  "jarvis_ai\\plugins\\__init__.py": {
+    "mtime": 1778901313.5796082,
+    "ast_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa",
+    "semantic_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa"
+  },
+  "CLAUDE.md": {
+    "mtime": 1779023726.4199975,
+    "ast_hash": "256f0688e5ff1e7c1b494e9065dce477",
+    "semantic_hash": "256f0688e5ff1e7c1b494e9065dce477"
+  },
+  "GEMINI.md": {
+    "mtime": 1777011384.560471,
+    "ast_hash": "ab254d0a1c83f1f4813a79ddddbdf284",
+    "semantic_hash": "ab254d0a1c83f1f4813a79ddddbdf284"
+  },
+  "jervis_out.txt": {
+    "mtime": 1778680558.941128,
+    "ast_hash": "a26eb9ca33b69109b82ca375f009ec18",
+    "semantic_hash": "a26eb9ca33b69109b82ca375f009ec18"
+  },
+  "README.md": {
+    "mtime": 1779023726.420994,
+    "ast_hash": "881d2eda623803ff1ddbca5c2a674235",
+    "semantic_hash": "881d2eda623803ff1ddbca5c2a674235"
+  },
+  "requirements.txt": {
+    "mtime": 1779714800.7383056,
+    "ast_hash": "6e565cebb7d42dfd6ef3cd8ca62a1c8b",
+    "semantic_hash": "6e565cebb7d42dfd6ef3cd8ca62a1c8b"
+  },
+  "extra\\AGENTS.md": {
+    "mtime": 1778987119.8230689,
+    "ast_hash": "ba65df68fa1110011edf320d7ada0dc2",
+    "semantic_hash": "ba65df68fa1110011edf320d7ada0dc2"
+  },
+  "extra\\IMPLEMENTATION_SUMMARY.md": {
+    "mtime": 1778987119.824069,
+    "ast_hash": "c8f4060d5abbc0635d6b7625e5d01ca3",
+    "semantic_hash": "c8f4060d5abbc0635d6b7625e5d01ca3"
+  },
+  "extra\\PLUGIN_SYSTEM_SUMMARY.md": {
+    "mtime": 1778987119.824069,
+    "ast_hash": "37d88e7d2491a207e65de2c050f7d214",
+    "semantic_hash": "37d88e7d2491a207e65de2c050f7d214"
+  },
+  "extra\\SUMMARY_OF_ENHANCEMENTS.md": {
+    "mtime": 1778987119.825068,
+    "ast_hash": "a2ceea62f130e50b42c1a6bd99288688",
+    "semantic_hash": "a2ceea62f130e50b42c1a6bd99288688"
+  },
+  "extra\\tests\\testreport.md": {
+    "mtime": 1778994577.4866688,
+    "ast_hash": "c1bcc100241718477668d0fa34c12c2f",
+    "semantic_hash": "c1bcc100241718477668d0fa34c12c2f"
+  },
+  "graphify-out\\GRAPH_REPORT.md": {
+    "mtime": 1779849098.0802684,
+    "ast_hash": "6a1df0c3df437fdba092bf3dbf05123b",
+    "semantic_hash": "6a1df0c3df437fdba092bf3dbf05123b"
+  },
+  "jarvis_ai\\README.md": {
+    "mtime": 1778987119.8646226,
+    "ast_hash": "3c56c7c8cea355a579f865326fd395c8",
+    "semantic_hash": "3c56c7c8cea355a579f865326fd395c8"
+  },
+  "jarvis_ai\\agents\\README.md": {
+    "mtime": 1779281874.201586,
+    "ast_hash": "549c430959f5fbc7d0b24ce58f03d8e2",
+    "semantic_hash": "549c430959f5fbc7d0b24ce58f03d8e2"
+  },
+  "jarvis_ai\\storage\\gui_history.txt": {
+    "mtime": 1779454698.330945,
+    "ast_hash": "3053c3c082594bbe292a880eda703930",
+    "semantic_hash": "3053c3c082594bbe292a880eda703930"
+  },
+  "jarvis_ai\\Create_a_full_HD_p_Jervis.gif": {
+    "mtime": 1779023726.6274338,
+    "ast_hash": "763e1d09edcaed102028952c7da9289d",
+    "semantic_hash": "763e1d09edcaed102028952c7da9289d"
+  }
+}
